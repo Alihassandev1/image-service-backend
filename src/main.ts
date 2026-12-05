@@ -7,6 +7,9 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.enableShutdownHooks();
 
+  // The ALB forwards /api/* to this service without rewriting the path.
+  app.setGlobalPrefix('api');
+
   const corsOrigin = process.env.CORS_ORIGIN ?? '*';
   app.enableCors({
     origin: corsOrigin === '*' ? true : corsOrigin.split(',').map((o) => o.trim()),
