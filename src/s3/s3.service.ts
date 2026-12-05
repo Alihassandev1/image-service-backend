@@ -30,7 +30,11 @@ export class S3Service {
     }
     this.bucket = bucket;
     this.presignExpires = Number(process.env.PRESIGN_EXPIRES ?? 3600);
-    this.client = new S3Client({ region });
+    this.client = new S3Client({
+      region,
+      requestChecksumCalculation: 'WHEN_REQUIRED',
+      responseChecksumValidation: 'WHEN_REQUIRED',
+    });
   }
 
   presignPut(key: string, contentType: string): Promise<string> {
