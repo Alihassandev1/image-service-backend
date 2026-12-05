@@ -16,6 +16,7 @@ import {
 } from './events';
 
 @WebSocketGateway({
+  path: '/api/socket.io',
   cors: {
     origin:
       !process.env.CORS_ORIGIN || process.env.CORS_ORIGIN === '*'
